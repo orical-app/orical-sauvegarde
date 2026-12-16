@@ -1,0 +1,8 @@
+/target
+**/*.rs.bk
+orical-sauvegarde.json
+orical-sauvegarde.json.tmp
+orical-sauvegarde.json.bak
+panic.log
+OricalSauvegarde.exe
+OricalSauvegarde-Setup.exe
