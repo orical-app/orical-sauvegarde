@@ -1,80 +1,80 @@
-//! Thème sombre : fond #0D0D0D, accent vert forêt, texte blanc.
+//! Tokens du thème « sombre éclipse ». Aucune couleur hors de cette liste.
 
-use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
 
 use egui::{
-    Align2, Color32, CornerRadius, CursorIcon, FontData, FontDefinitions, FontFamily, FontId,
-    Frame, Margin, Pos2, Rect, Response, RichText, Sense, Stroke, StrokeKind, Ui, vec2,
+    Color32, CornerRadius, FontData, FontDefinitions, FontFamily, FontId, RichText, Stroke,
 };
 
-pub const BG: Color32 = Color32::from_rgb(0x0D, 0x0D, 0x0D);
-pub const SURFACE: Color32 = Color32::from_rgb(0x14, 0x14, 0x14);
-pub const SURFACE_2: Color32 = Color32::from_rgb(0x1C, 0x1C, 0x1C);
-pub const BORDER: Color32 = Color32::from_rgb(0x2A, 0x2A, 0x2A);
-pub const TEXT: Color32 = Color32::from_rgb(0xF5, 0xF5, 0xF5);
-pub const TEXT_DIM: Color32 = Color32::from_rgb(0xA1, 0xA1, 0xAA);
-pub const TEXT_FAINT: Color32 = Color32::from_rgb(0x6E, 0x6E, 0x76);
-pub const ACCENT: Color32 = Color32::from_rgb(0x1A, 0x5D, 0x3A);
-pub const ACCENT_HOVER: Color32 = Color32::from_rgb(0x21, 0x73, 0x48);
-pub const ACCENT_ACTIVE: Color32 = Color32::from_rgb(0x14, 0x4A, 0x2E);
-pub const ACCENT_LINE: Color32 = Color32::from_rgb(0x3F, 0xA3, 0x6A);
-pub const DANGER: Color32 = Color32::from_rgb(0xB9, 0x4A, 0x3E);
+pub const BG: Color32 = Color32::from_rgb(0x07, 0x07, 0x08);
+pub const SURFACE: Color32 = Color32::from_rgb(0x12, 0x12, 0x14);
+pub const TEXT: Color32 = Color32::from_rgb(0xF5, 0xF5, 0xF7);
+pub const TEXT_DIM: Color32 = Color32::from_rgb(0xB7, 0xB3, 0xAD);
+pub const TEXT_FAINT: Color32 = Color32::from_rgb(0x8A, 0x8A, 0x8E);
+pub const BORDER: Color32 = Color32::from_rgba_unmultiplied_const(245, 245, 247, 26);
+pub const HAIRLINE: Color32 = Color32::from_rgba_unmultiplied_const(245, 245, 247, 15);
+pub const CONTROL_BORDER: Color32 = Color32::from_rgba_unmultiplied_const(245, 245, 247, 56);
+pub const HOVER: Color32 = Color32::from_rgba_unmultiplied_const(245, 245, 247, 26);
+pub const HOVER_SOFT: Color32 = Color32::from_rgba_unmultiplied_const(245, 245, 247, 15);
+pub const ACCENT: Color32 = Color32::from_rgb(0xA2, 0xFF, 0xA2);
+pub const INK: Color32 = Color32::from_rgb(0x12, 0x12, 0x14);
+pub const OK: Color32 = Color32::from_rgb(0x1F, 0x7A, 0x3D);
+pub const DANGER: Color32 = Color32::from_rgb(0xB4, 0x23, 0x18);
 
-static BOLD_READY: AtomicBool = AtomicBool::new(false);
+pub const RADIUS_CARD: u8 = 12;
+pub const RADIUS_CONTROL: u8 = 8;
+pub const RADIUS_SMALL: u8 = 3;
+
+const INTER_REGULAR: &[u8] = include_bytes!("../assets/fonts/Inter-Regular.ttf");
+const INTER_MEDIUM: &[u8] = include_bytes!("../assets/fonts/Inter-Medium.ttf");
+const INTER_SEMIBOLD: &[u8] = include_bytes!("../assets/fonts/Inter-SemiBold.ttf");
+const INTER_BOLD: &[u8] = include_bytes!("../assets/fonts/Inter-Bold.ttf");
 
 pub fn apply(ctx: &egui::Context) {
     ctx.set_theme(egui::ThemePreference::Dark);
     install_fonts(ctx);
     let mut visuals = egui::Visuals::dark();
     visuals.panel_fill = BG;
-    visuals.window_fill = BG;
+    visuals.window_fill = SURFACE;
     visuals.faint_bg_color = SURFACE;
-    visuals.extreme_bg_color = Color32::from_rgb(0x10, 0x10, 0x10);
+    visuals.extreme_bg_color = BG;
     visuals.weak_text_color = Some(TEXT_DIM);
-    visuals.hyperlink_color = ACCENT_LINE;
-    visuals.warn_fg_color = Color32::from_rgb(0xD1, 0xA1, 0x3D);
-    visuals.error_fg_color = DANGER;
-    visuals.window_corner_radius = CornerRadius::same(12);
-    visuals.menu_corner_radius = CornerRadius::same(10);
+    visuals.hyperlink_color = TEXT;
+    visuals.warn_fg_color = TEXT_DIM;
+    visuals.error_fg_color = TEXT;
+    visuals.window_corner_radius = CornerRadius::same(RADIUS_CARD);
+    visuals.menu_corner_radius = CornerRadius::same(RADIUS_CONTROL);
     visuals.window_shadow = egui::Shadow::NONE;
     visuals.popup_shadow = egui::Shadow::NONE;
     visuals.window_stroke = Stroke::new(1.0, BORDER);
-    visuals.selection.bg_fill = Color32::from_rgb(0x3A, 0x3A, 0x3A);
-    visuals.selection.stroke = Stroke::new(1.0, TEXT_DIM);
+    visuals.selection.bg_fill = ACCENT;
+    visuals.selection.stroke = Stroke::new(1.0, ACCENT);
     visuals.slider_trailing_fill = true;
     visuals.button_frame = false;
-    visuals.interact_cursor = Some(CursorIcon::PointingHand);
     style_widget(&mut visuals.widgets.noninteractive, TEXT_DIM, SURFACE, BORDER);
-    style_widget(&mut visuals.widgets.inactive, TEXT, SURFACE_2, BORDER);
-    style_widget(
-        &mut visuals.widgets.hovered,
-        TEXT,
-        Color32::from_rgb(0x24, 0x24, 0x24),
-        Color32::from_rgb(0x3A, 0x3A, 0x3A),
-    );
-    style_widget(
-        &mut visuals.widgets.active,
-        TEXT,
-        SURFACE_2,
-        Color32::from_rgb(0x8A, 0x8A, 0x8E),
-    );
-    style_widget(&mut visuals.widgets.open, TEXT, SURFACE_2, BORDER);
+    style_widget(&mut visuals.widgets.inactive, TEXT, SURFACE, CONTROL_BORDER);
+    style_widget(&mut visuals.widgets.hovered, TEXT, HOVER_SOFT, CONTROL_BORDER);
+    style_widget(&mut visuals.widgets.active, TEXT, HOVER, ACCENT);
+    style_widget(&mut visuals.widgets.open, TEXT, SURFACE, BORDER);
     ctx.set_visuals(visuals.clone());
     ctx.all_styles_mut(|style| {
         style.visuals = visuals.clone();
-        style.spacing.item_spacing = vec2(10.0, 8.0);
-        style.spacing.button_padding = vec2(12.0, 8.0);
-        style.spacing.interact_size.y = 34.0;
+        style.spacing.item_spacing = egui::vec2(8.0, 8.0);
+        style.spacing.button_padding = egui::vec2(10.0, 4.0);
+        style.spacing.interact_size.y = 32.0;
+        style.visuals.widgets.noninteractive.corner_radius = CornerRadius::same(RADIUS_CONTROL);
         for (text_style, size) in [
             (egui::TextStyle::Small, 12.0),
-            (egui::TextStyle::Body, 14.5),
-            (egui::TextStyle::Button, 14.0),
-            (egui::TextStyle::Heading, 22.0),
-            (egui::TextStyle::Monospace, 13.0),
+            (egui::TextStyle::Body, 13.0),
+            (egui::TextStyle::Button, 13.0),
+            (egui::TextStyle::Heading, 15.0),
+            (egui::TextStyle::Monospace, 12.0),
         ] {
             if let Some(font) = style.text_styles.get_mut(&text_style) {
                 font.size = size;
+                if text_style == egui::TextStyle::Monospace {
+                    font.family = FontFamily::Monospace;
+                }
             }
         }
     });
@@ -85,113 +85,122 @@ fn style_widget(widget: &mut egui::style::WidgetVisuals, fg: Color32, fill: Colo
     widget.bg_stroke = Stroke::new(1.0, stroke);
     widget.bg_fill = fill;
     widget.weak_bg_fill = fill;
-    widget.corner_radius = CornerRadius::same(8);
+    widget.corner_radius = CornerRadius::same(RADIUS_CONTROL);
+    widget.expansion = 0.0;
 }
 
 fn install_fonts(ctx: &egui::Context) {
     let mut fonts = FontDefinitions::default();
-    if let Ok(bytes) = std::fs::read(r"C:\Windows\Fonts\segoeui.ttf") {
-        fonts.font_data.insert(
-            "SegoeUI".into(),
-            Arc::new(FontData::from_owned(bytes)),
-        );
-        if let Some(family) = fonts.families.get_mut(&FontFamily::Proportional) {
-            family.insert(0, "SegoeUI".into());
-        }
-    }
-    if let Ok(bytes) = std::fs::read(r"C:\Windows\Fonts\segoeuib.ttf") {
+    fonts.font_data.insert("Inter".into(), Arc::new(FontData::from_static(INTER_REGULAR)));
+    fonts.font_data.insert(
+        "InterMedium".into(),
+        Arc::new(FontData::from_static(INTER_MEDIUM)),
+    );
+    fonts.font_data.insert(
+        "InterSemi".into(),
+        Arc::new(FontData::from_static(INTER_SEMIBOLD)),
+    );
+    fonts.font_data.insert(
+        "InterBold".into(),
+        Arc::new(FontData::from_static(INTER_BOLD)),
+    );
+    fonts
+        .families
+        .entry(FontFamily::Proportional)
+        .or_default()
+        .insert(0, "Inter".into());
+    fonts.families.insert(
+        FontFamily::Name("Medium".into()),
+        vec!["InterMedium".into()],
+    );
+    fonts.families.insert(
+        FontFamily::Name("Semi".into()),
+        vec!["InterSemi".into()],
+    );
+    fonts.families.insert(FontFamily::Name("Bold".into()), vec!["InterBold".into()]);
+    if let Ok(bytes) = std::fs::read(r"C:\Windows\Fonts\consola.ttf") {
         fonts
             .font_data
-            .insert("SegoeUIBold".into(), Arc::new(FontData::from_owned(bytes)));
-        fonts.families.insert(
-            FontFamily::Name("Bold".into()),
-            vec!["SegoeUIBold".into()],
-        );
-        BOLD_READY.store(true, Ordering::Relaxed);
+            .insert("Consolas".into(), Arc::new(FontData::from_owned(bytes)));
+        fonts
+            .families
+            .entry(FontFamily::Monospace)
+            .or_default()
+            .insert(0, "Consolas".into());
     }
     ctx.set_fonts(fonts);
 }
 
-pub fn title_font(size: f32) -> FontId {
-    if BOLD_READY.load(Ordering::Relaxed) {
-        FontId::new(size, FontFamily::Name("Bold".into()))
-    } else {
-        FontId::new(size, FontFamily::Proportional)
-    }
+pub fn regular(size: f32) -> FontId {
+    FontId::new(size, FontFamily::Proportional)
 }
 
-pub fn content_frame() -> Frame {
-    Frame::new()
-        .fill(BG)
-        .inner_margin(Margin::symmetric(28, 22))
+pub fn medium(size: f32) -> FontId {
+    FontId::new(size, FontFamily::Name("Medium".into()))
 }
 
-pub fn bar_frame() -> Frame {
-    Frame::new().fill(BG).inner_margin(Margin::symmetric(20, 0))
+pub fn semibold(size: f32) -> FontId {
+    FontId::new(size, FontFamily::Name("Semi".into()))
 }
 
-pub fn nav_tab(ui: &mut Ui, label: &str, active: bool) -> Response {
-    let width = label.chars().count() as f32 * 7.2 + 16.0;
-    let (rect, response) = ui.allocate_exact_size(vec2(width, 26.0), Sense::click());
-    if response.hovered() && !active {
-        ui.painter().rect_filled(rect, 6.0, SURFACE);
-    }
-    ui.painter().text(
-        rect.center() + vec2(0.0, -1.0),
-        Align2::CENTER_CENTER,
-        label,
-        FontId::new(13.0, FontFamily::Proportional),
-        if active { TEXT } else { TEXT_DIM },
+pub fn bold(size: f32) -> FontId {
+    FontId::new(size, FontFamily::Name("Bold".into()))
+}
+
+pub fn mono(size: f32) -> FontId {
+    FontId::new(size, FontFamily::Monospace)
+}
+
+pub fn kicker(text: &str) -> RichText {
+    RichText::new(text.to_uppercase())
+        .font(semibold(11.0))
+        .color(ACCENT)
+        .extra_letter_spacing(0.88)
+}
+
+pub fn title_state(text: &str) -> RichText {
+    RichText::new(text)
+        .font(bold(28.0))
+        .color(TEXT)
+        .extra_letter_spacing(-0.56)
+}
+
+pub fn section(text: &str) -> RichText {
+    RichText::new(text).font(semibold(15.0)).color(TEXT)
+}
+
+pub fn body(text: &str, color: Color32) -> RichText {
+    RichText::new(text).font(regular(13.0)).color(color)
+}
+
+pub fn mix(a: Color32, b: Color32, t: f32) -> Color32 {
+    let t = t.clamp(0.0, 1.0);
+    Color32::from_rgba_unmultiplied(
+        lerp_u8(a.r(), b.r(), t),
+        lerp_u8(a.g(), b.g(), t),
+        lerp_u8(a.b(), b.b(), t),
+        lerp_u8(a.a(), b.a(), t),
+    )
+}
+
+fn lerp_u8(a: u8, b: u8, t: f32) -> u8 {
+    (f32::from(a) + (f32::from(b) - f32::from(a)) * t).round() as u8
+}
+
+pub fn fade(color: Color32, opacity: f32) -> Color32 {
+    Color32::from_rgba_unmultiplied(
+        color.r(),
+        color.g(),
+        color.b(),
+        (f32::from(color.a()) * opacity.clamp(0.0, 1.0)).round() as u8,
+    )
+}
+
+pub fn load_png(ctx: &egui::Context, name: &str, png: &[u8]) -> egui::TextureHandle {
+    let icon = eframe::icon_data::from_png_bytes(png).expect(name);
+    let image = egui::ColorImage::from_rgba_unmultiplied(
+        [icon.width as usize, icon.height as usize],
+        &icon.rgba,
     );
-    if active {
-        let line = Rect::from_min_max(
-            Pos2::new(rect.left() + 6.0, rect.bottom() - 1.0),
-            Pos2::new(rect.right() - 6.0, rect.bottom()),
-        );
-        ui.painter().rect_filled(line, 1.0, TEXT);
-    }
-    response
-}
-
-pub enum ButtonKind {
-    Primary,
-    Ghost,
-    Danger,
-}
-
-pub fn button(ui: &mut Ui, text: &str, kind: ButtonKind, enabled: bool) -> Response {
-    let width = (text.chars().count() as f32 * 7.6 + 36.0).clamp(124.0, 360.0);
-    let sense = if enabled { Sense::click() } else { Sense::hover() };
-    let (rect, response) = ui.allocate_exact_size(vec2(width, 40.0), sense);
-    let (fill, stroke, fg) = match kind {
-        ButtonKind::Primary if !enabled => (SURFACE_2, BORDER, TEXT_FAINT),
-        ButtonKind::Primary if response.is_pointer_button_down_on() => (ACCENT_ACTIVE, ACCENT, TEXT),
-        ButtonKind::Primary if response.hovered() => (ACCENT_HOVER, ACCENT_HOVER, TEXT),
-        ButtonKind::Primary => (ACCENT, ACCENT, TEXT),
-        ButtonKind::Danger if enabled && response.hovered() => (Color32::from_rgb(0x3A, 0x18, 0x16), DANGER, TEXT),
-        ButtonKind::Danger => (BG, DANGER, if enabled { TEXT } else { TEXT_FAINT }),
-        ButtonKind::Ghost if enabled && response.hovered() => (SURFACE_2, BORDER, TEXT),
-        ButtonKind::Ghost => (BG, BORDER, if enabled { TEXT } else { TEXT_FAINT }),
-    };
-    ui.painter().rect_filled(rect, 8.0, fill);
-    if !matches!(kind, ButtonKind::Primary) || !enabled {
-        ui.painter()
-            .rect_stroke(rect, 8.0, Stroke::new(1.0, stroke), StrokeKind::Inside);
-    }
-    ui.painter().text(
-        rect.center(),
-        Align2::CENTER_CENTER,
-        text,
-        FontId::new(14.0, FontFamily::Proportional),
-        fg,
-    );
-    response
-}
-
-pub fn label(ui: &mut Ui, text: &str, size: f32, color: Color32) {
-    ui.label(RichText::new(text).size(size).color(color));
-}
-
-pub fn strong(ui: &mut Ui, text: &str, size: f32, color: Color32) {
-    ui.label(RichText::new(text).size(size).color(color).font(title_font(size)));
+    ctx.load_texture(name, image, egui::TextureOptions::LINEAR)
 }

@@ -2,7 +2,7 @@
 ; Recompiler : ISCC installer\setup.iss
 
 #define AppName "Orical Sauvegarde"
-#define AppVersion "0.1.0"
+#define AppVersion "0.2.1"
 #define AppExe "OricalSauvegarde.exe"
 
 [Setup]

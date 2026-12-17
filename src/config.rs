@@ -8,6 +8,35 @@ use serde::{Deserialize, Serialize};
 
 use crate::model::{CompareMode, Destination, FolderId};
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum UiMode {
+    Basique,
+    Avance,
+}
+
+impl Default for UiMode {
+    fn default() -> Self {
+        Self::Basique
+    }
+}
+
+impl UiMode {
+    pub fn label(self) -> &'static str {
+        match self {
+            Self::Basique => "Basique",
+            Self::Avance => "Avancé",
+        }
+    }
+
+    pub fn key(self) -> &'static str {
+        match self {
+            Self::Basique => "basique",
+            Self::Avance => "avance",
+        }
+    }
+}
+
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Config {
@@ -16,6 +45,17 @@ pub struct Config {
     pub selected: Option<String>,
     pub compare_mode: CompareMode,
     pub copy_threads: u8,
+    #[serde(default)]
+    pub ui_mode: UiMode,
+    /// Panneaux du mode Avancé, mémorisés pour les largeurs où ils tiennent ouverts.
+    #[serde(default)]
+    pub explorer_collapsed: bool,
+    #[serde(default)]
+    pub properties_collapsed: bool,
+    #[serde(default)]
+    pub journal_collapsed: bool,
+    #[serde(default)]
+    pub detail_collapsed: bool,
 }
 
 impl Default for Config {
@@ -26,6 +66,11 @@ impl Default for Config {
             selected: None,
             compare_mode: CompareMode::SizeDate,
             copy_threads: 4,
+            ui_mode: UiMode::Basique,
+            explorer_collapsed: false,
+            properties_collapsed: false,
+            journal_collapsed: false,
+            detail_collapsed: false,
         }
     }
 }
@@ -112,5 +157,41 @@ fn dir_is_writable(dir: &std::path::Path) -> bool {
             true
         }
         Err(_) => false,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn missing_ui_mode_defaults_to_basique_and_keeps_other_fields() {
+        let json = r#"{
+            "enabled": ["documents"],
+            "destinations": [],
+            "selected": "guid:abc",
+            "compare_mode": "blake3",
+            "copy_threads": 2
+        }"#;
+        let config: Config = serde_json::from_str(json).unwrap();
+        assert_eq!(config.ui_mode, UiMode::Basique);
+        assert_eq!(config.enabled, vec!["documents".to_string()]);
+        assert_eq!(config.selected.as_deref(), Some("guid:abc"));
+        assert_eq!(config.compare_mode, CompareMode::Blake3);
+        assert_eq!(config.copy_threads, 2);
+        assert!(config.destinations.is_empty());
+    }
+
+    #[test]
+    fn ui_mode_avance_roundtrip() {
+        let mut config = Config::default();
+        config.ui_mode = UiMode::Avance;
+        config.copy_threads = 6;
+        let json = serde_json::to_string(&config).unwrap();
+        assert!(json.contains("\"ui_mode\":\"avance\"") || json.contains("\"ui_mode\": \"avance\""));
+        let back: Config = serde_json::from_str(&json).unwrap();
+        assert_eq!(back.ui_mode, UiMode::Avance);
+        assert_eq!(back.copy_threads, 6);
+        assert_eq!(back.compare_mode, CompareMode::SizeDate);
     }
 }

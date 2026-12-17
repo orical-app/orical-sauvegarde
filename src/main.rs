@@ -7,10 +7,13 @@ mod backup;
 mod compare;
 mod config;
 mod folders;
+mod history;
 mod job;
 mod model;
 mod scan;
+mod state;
 mod theme;
+mod ui;
 mod util;
 mod volume;
 

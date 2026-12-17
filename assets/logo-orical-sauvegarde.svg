@@ -1,0 +1,21 @@
+<svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g opacity="0.9" filter="url(#filter0_f_17_5)">
+<path d="M44 62C56.1503 62 66 52.1503 66 40C66 27.8497 56.1503 18 44 18C31.8497 18 22 27.8497 22 40C22 52.1503 31.8497 62 44 62Z" fill="#216221"/>
+</g>
+<path d="M44 62C56.1503 62 66 52.1503 66 40C66 27.8497 56.1503 18 44 18C31.8497 18 22 27.8497 22 40C22 52.1503 31.8497 62 44 62Z" fill="url(#paint0_radial_17_5)"/>
+<path d="M35 59C45.8248 59 54.6 50.2248 54.6 39.4C54.6 28.5752 45.8248 19.8 35 19.8C24.1752 19.8 15.4 28.5752 15.4 39.4C15.4 50.2248 24.1752 59 35 59Z" fill="#121214"/>
+<path d="M37.75 40.75L34.75 43.75L31.75 40.75M34.75 43.75V37.75M35.81 33.56L33.69 31.44C33.5507 31.3006 33.3853 31.1899 33.2033 31.1144C33.0212 31.0389 32.8261 31 32.629 31H27.25C26.6533 31 26.081 31.2371 25.659 31.659C25.2371 32.081 25 32.6533 25 33.25V45.25C25 45.8467 25.2371 46.419 25.659 46.841C26.081 47.2629 26.6533 47.5 27.25 47.5H42.25C42.8467 47.5 43.419 47.2629 43.841 46.841C44.2629 46.419 44.5 45.8467 44.5 45.25V36.25C44.5 35.6533 44.2629 35.081 43.841 34.659C43.419 34.2371 42.8467 34 42.25 34H36.871C36.4733 33.9997 36.091 33.8414 35.81 33.56Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#A2FFA2"/>
+<defs>
+<filter id="filter0_f_17_5" x="17.2" y="13.2" width="53.6" height="53.6" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="2.4" result="effect1_foregroundBlur_17_5"/>
+</filter>
+<radialGradient id="paint0_radial_17_5" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(35.2 28.56) scale(34.32)">
+<stop stop-color="#A2FFA2"/>
+<stop offset="0.4" stop-color="#4A884A"/>
+<stop offset="0.72" stop-color="#286128"/>
+<stop offset="1" stop-color="#0E360E"/>
+</radialGradient>
+</defs>
+</svg>

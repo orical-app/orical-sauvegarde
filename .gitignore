@@ -4,5 +4,7 @@ orical-sauvegarde.json
 orical-sauvegarde.json.tmp
 orical-sauvegarde.json.bak
 panic.log
+history.jsonl
+captures/
 OricalSauvegarde.exe
 OricalSauvegarde-Setup.exe

@@ -4,11 +4,11 @@ Sauvegarde offline des dossiers Windows vers un disque externe ou une clé USB. 
 
 La copie est incrémentale : une nouvelle sauvegarde sur le même disque ne réécrit que les fichiers nouveaux ou modifiés. Les fichiers déjà présents sur le disque ne sont jamais supprimés.
 
-Version actuelle : **0.1.0 bêta**.
+Version actuelle : **0.2.1**.
 
 ## Téléchargement
 
-Les binaires sont sur les [releases](https://github.com/ludovicspina/orical-sauvegarde/releases).
+Les binaires sont sur les [releases](https://github.com/orical-app/orical-sauvegarde/releases).
 
 | Fichier | Rôle |
 |---|---|
@@ -17,13 +17,13 @@ Les binaires sont sur les [releases](https://github.com/ludovicspina/orical-sauv
 
 ## Utilisation
 
-1. Les six dossiers sont cochés : Bureau, Documents, Images, Vidéos, Téléchargements, Musique. Décochez ceux que vous ne voulez pas.
-2. **Ajouter un disque**, puis choisissez la clé, le disque externe ou un dossier.
-3. Sur la carte du disque, à droite, **Mettre à jour**. La barre de progression s’affiche sur cette carte.
+L’application a deux modes, choisis en haut à droite.
 
-Les sauvegardes suivantes se font au même endroit, avec le même bouton. Seuls les fichiers nouveaux ou modifiés sont copiés.
+**Basique.** Les six dossiers sont cochés : Bureau, Documents, Images, Vidéos, Téléchargements, Musique. Décochez ceux que vous ne voulez pas. Ajoutez un disque, puis **Sauvegarder maintenant**.
 
-La comparaison par défaut utilise la taille et la date de modification. Le mode BLAKE3, plus strict, se règle dans **Réglages**.
+**Avancé.** Le tableau détaille chaque dossier. **Comparer** affiche les fichiers nouveaux, modifiés et identiques. **Sauvegarder** lance la copie. Le mode de comparaison, Taille et date ou BLAKE3, se règle dans le panneau Propriétés.
+
+Les sauvegardes suivantes se font au même endroit. Seuls les fichiers nouveaux ou modifiés sont copiés. L’historique des exécutions est enregistré dans `history.jsonl`, à côté de la configuration.
 
 Attendez quelques secondes après la fin avant de retirer la clé : Windows peut encore vider son cache d’écriture.
 

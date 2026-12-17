@@ -7,7 +7,7 @@ fn main() {
     res.set_icon("assets/logo.ico");
     res.set("ProductName", "Orical Sauvegarde");
     res.set("FileDescription", "Sauvegarde offline des dossiers Windows");
-    res.set("FileVersion", "0.1.0.0");
-    res.set("ProductVersion", "0.1.0.0");
+    res.set("FileVersion", "0.2.1.0");
+    res.set("ProductVersion", "0.2.1.0");
     res.compile().expect("icône Windows");
 }
